@@ -104,7 +104,7 @@ function App() {
         {posts === null && <p>No posts found...</p>}
         {selectedUserId === null && <p>Please, select user!</p>}
 
-        {posts?.slice(0, 5).map((post) => {
+        {posts?.filter(post => post.userId == selectedUserId).slice(0, 5).map((post) => {
           return (
             <section key={post.id}>
               <h3>{post.title}</h3>
